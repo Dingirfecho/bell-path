@@ -4,7 +4,7 @@ import { PESAS, SEMANAS, POR_NIVEL, FACIL, DESCANSO, total, semanaDe, diaDe, niv
 /* ---------- Guardado: queda en el aparato ---------- */
 const memoria = {};
 const leer = (k, d) => { try { return JSON.parse(localStorage.getItem('kb.' + k)) ?? d; } catch { return memoria[k] ?? d; } };
-const anotar = (k, v) => { memoria[k] = v; try { localStorage.setItem('kb.' + k, JSON.stringify(v)); } catch { /* sin almacenamiento */ } };
+const anotar = (k, v) => { memoria[k] = v; try { localStorage.setItem('kb.' + k, JSON.stringify(v)); } catch { /* sin almacenamiento */ } self.NATIVA?.copiar(); };
 
 const IDIOMAS = { en: 'English', es: 'Español', pt: 'Português', fr: 'Français', el: 'Ελληνικά', hi: 'हिन्दी' };
 const V = new URL(import.meta.url).search;
@@ -33,7 +33,7 @@ function pintar(kg) {
   if (kg === kgActual) return; kgActual = kg;
   const [campo, tinta, pesa, fondo, piso] = colorDe(kg), r = document.documentElement;
   r.dataset.campo = tinta === '#fff' ? 'oscuro' : 'claro'; r.style.setProperty('--campo', campo); r.style.setProperty('--escena', fondo);
-  document.querySelector('meta[name=theme-color]').content = campo;
+  document.querySelector('meta[name=theme-color]').content = campo; self.NATIVA?.barra(tinta === '#fff');
   esce?.colores({ fondo, piso, pesa, ropa: { piel: '#c48a62', pelo: '#2a1a12', remera: '#1b1917', short: '#55535a' } });
   $('kilos').innerHTML = `<i style="background:${pesa}"></i>${kg} kg`;
 }
@@ -93,7 +93,7 @@ function vInicio() {
   <h2>${ui.qNivel}</h2><div class="chips alto">${ui.niveles0.map((t, i) => chip('nivel', i, t, resp.nivel === i)).join('')}</div>${nuevo ? '' : `<p class="baj">${ui.qNivelTxt}</p>`}
   <h2>${ui.qMeta}</h2><div class="chips">${['fuerza', 'todo', 'aire'].map((k) => chip('meta', k, ui.metas[k], resp.meta === k)).join('')}</div>
   <h2>${ui.qDias}</h2><div class="chips">${[2, 3, 4].map((k) => chip('dias', k, k, resp.dias === k)).join('')}</div>
-  <p class="aviso">${ui.cuidado}</p><p><button class="boton" id="guardar">${nuevo ? ui.armar : ui.guardar}</button></p>`;
+  <p class="aviso">${ui.cuidado}</p><p><button class="boton" id="guardar">${nuevo ? ui.armar : ui.guardar}</button></p><p class="baj"><a href="privacidad.html#${idioma}">${ui.privacidad}</a></p>`;
 }
 function elegirResp(b) {
   const { g, v } = b.dataset;
@@ -143,7 +143,7 @@ function vDiario() {
   return `<h1>${ui.diario}</h1><div class="cifras"><p><b>${num(diario.length)}</b>${ui.sesiones}</p><p><b>${num(Math.round(kg))}</b>${ui.kgMov}</p><p><b>${num(min)}</b>${ui.minutos}</p></div>
   <h2>${ui.cinco}</h2><div class="cal">${cal}</div>
   ${diario.length ? `<h2>${ui.ultimas}</h2><ul class="lista">${diario.map((d, i) => [d, i]).reverse().slice(0, 30).map(([d, i]) => `<li class="reg"><span>${d.t ? esc(f(ui.semanaDia, d.t)) : ''}<em>${new Date(d.f + 'T12:00').toLocaleDateString(idioma, { weekday: 'long', day: 'numeric', month: 'long' })}</em></span><small>${num(Math.round(d.kg))} kg, ${d.min} min</small><button data-borrar="${i}" aria-label="${ui.borrar}">×</button></li>`).join('')}</ul>` : `<p class="baj" style="margin-top:22px">${ui.vacio}</p>`}
-  <p style="margin-top:34px"><a class="boton linea" href="#setup">${ui.ajustes}</a></p>`;
+  <p style="margin-top:34px"><a class="boton linea" href="#setup">${ui.ajustes}</a></p><p class="baj"><a href="privacidad.html#${idioma}">${ui.privacidad}</a></p>`;
 }
 
 /* ---------- Sesión: la figura marca el ritmo y cuenta ---------- */
@@ -153,7 +153,7 @@ function pip(hz = 660, ms = 120, vol = 0.25) {
   const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
   o.frequency.value = hz; o.type = 'triangle'; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + ms / 1000); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + ms / 1000);
 }
-const pantallaViva = async (si) => { try { if (si) vela ||= await navigator.wakeLock.request('screen'); else { await vela?.release(); vela = null; } } catch { vela = null; } };
+const pantallaViva = async (si) => { if (self.NATIVA) return self.NATIVA.pantalla(si); try { if (si) vela ||= await navigator.wakeLock.request('screen'); else { await vela?.release(); vela = null; } } catch { vela = null; } };
 function empezar(n) {
   try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch { /* sin sonido */ }
   ses = { n, bl: sesion(plan, n), i: 0, s: 0, lado: 0, fase: 'lista', kg: 0, t0: Date.now(), series: 0 };
@@ -283,7 +283,7 @@ $('tabs').innerHTML = [['today', ui.hoy], ['path', ui.camino], ['moves', ui.movs
 $('idioma').innerHTML = Object.entries(IDIOMAS).map(([k, t]) => `<option value="${k}"${k === idioma ? ' selected' : ''}>${t}</option>`).join('');
 $('idioma').setAttribute('aria-label', ui.idioma); $('idioma').onchange = (e) => { anotar('idioma', e.target.value); location.reload(); };
 armarMandos();
-try { const { Escenario } = await import(`./escena.js${V}`); esce = new Escenario($('lienzo'), { alCambiar, alRepetir: repetir }); } catch (e) { console.error(e); $('sin3d').textContent = ui.sin3d; $('sin3d').hidden = false; }
+try { const { Escenario } = await import(`./escena.js${V}`); esce = window.bell = new Escenario($('lienzo'), { alCambiar, alRepetir: repetir }); } catch (e) { console.error(e); $('sin3d').textContent = ui.sin3d; $('sin3d').hidden = false; }
 addEventListener('hashchange', pintarVista);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ses) { vela = null; pantallaViva(true); } });
 pintarVista();

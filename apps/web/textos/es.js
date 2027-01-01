@@ -17,6 +17,7 @@ export default {
     terminaste: 'Sesión terminada', seriesH: 'series', comoFue: '¿Cómo estuvo?', comoFueTxt: 'Tu respuesta ajusta las repeticiones de las próximas sesiones.', fue: { facil: 'Fácil, me sobró', bien: 'Justa', duro: 'Demasiado dura' },
     ejN: 'Ejercicio {a} de {b}', serieN: 'Serie {a} de {b}', salir: 'Salir', salirSeguro: 'Tocá otra vez para salir', salirGuardar: 'Tocá otra vez para terminar y guardar', conSonido: 'Con sonido', sinSonido: 'Sin sonido',
     va: 'Dale', cambiar: 'Más fácil: {m}', saltar: 'Saltear', cambiaLado: 'cambiá de lado', descansa: 'descanso', listo: 'preparate', segundos: 'segundos', de: 'de {n}', pausa: 'Pausa', seguir: 'Seguir', serieHecha: 'Serie hecha', yaVoy: 'Ya estoy', volverSesion: 'Volver a tu sesión',
+    privacidad: 'Privacidad',
     play: 'Reproducir', recorrido: 'Posición en el movimiento', velocidad: 'Velocidad', frente: 'Frente', lado2: 'Lado', atras: 'Atrás', arriba: 'Arriba', acercar: 'Acercar', alejar: 'Alejar', lienzo: '{m} en 3D. Arrastrá para girar la cámara.', sin3d: 'Este aparato no puede mostrar el 3D. Las sesiones funcionan igual.',
   },
   mov: {

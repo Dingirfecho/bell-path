@@ -17,6 +17,7 @@ export default {
     terminaste: 'Séance terminée', seriesH: 'séries', comoFue: 'C’était comment ?', comoFueTxt: 'Votre réponse ajuste les répétitions des prochaines séances.', fue: { facil: 'Facile, j’avais de la marge', bien: 'Juste bien', duro: 'Trop dur' },
     ejN: 'Exercice {a} sur {b}', serieN: 'Série {a} sur {b}', salir: 'Quitter', salirSeguro: 'Touchez encore pour quitter', salirGuardar: 'Touchez encore pour finir et enregistrer', conSonido: 'Avec son', sinSonido: 'Sans son',
     va: 'C’est parti', cambiar: 'Plus facile : {m}', saltar: 'Passer', cambiaLado: 'changez de côté', descansa: 'repos', listo: 'préparez-vous', segundos: 'secondes', de: 'sur {n}', pausa: 'Pause', seguir: 'Reprendre', serieHecha: 'Série faite', yaVoy: 'C’est bon', volverSesion: 'Revenir à la séance',
+    privacidad: 'Confidentialité',
     play: 'Lire', recorrido: 'Position dans le mouvement', velocidad: 'Vitesse', frente: 'Face', lado2: 'Côté', atras: 'Dos', arriba: 'Haut', acercar: 'Rapprocher', alejar: 'Éloigner', lienzo: '{m} en 3D. Faites glisser pour tourner la caméra.', sin3d: 'Cet appareil ne peut pas afficher la 3D. Les séances marchent quand même.',
   },
   mov: {

@@ -1,0 +1,26 @@
+{
+  "appId": "fit.aiq.bellpath",
+  "appName": "Bell Path",
+  "webDir": "www",
+  "ios": {
+    "path": "../ios",
+    "contentInset": "never",
+    "backgroundColor": "#f4bd14"
+  },
+  "android": {
+    "path": "../android",
+    "backgroundColor": "#f4bd14"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#f4bd14",
+      "showSpinner": false
+    },
+    "SystemBars": {
+      "style": "LIGHT",
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

@@ -17,6 +17,7 @@ export default {
     terminaste: 'सत्र पूरा हुआ', seriesH: 'सेट', comoFue: 'कैसा रहा?', comoFueTxt: 'आपके जवाब से अगले सत्रों के दोहराव तय होंगे।', fue: { facil: 'आसान, और कर सकते थे', bien: 'बिल्कुल ठीक', duro: 'बहुत कठिन' },
     ejN: 'अभ्यास {a} / {b}', serieN: 'सेट {a} / {b}', salir: 'बाहर जाएँ', salirSeguro: 'बाहर जाने के लिए फिर छुएँ', salirGuardar: 'ख़त्म करके सहेजने के लिए फिर छुएँ', conSonido: 'आवाज़ चालू', sinSonido: 'आवाज़ बंद',
     va: 'चलें', cambiar: 'आसान: {m}', saltar: 'छोड़ें', cambiaLado: 'तरफ़ बदलें', descansa: 'आराम', listo: 'तैयार हो जाएँ', segundos: 'सेकंड', de: '{n} में से', pausa: 'रोकें', seguir: 'जारी रखें', serieHecha: 'सेट पूरा', yaVoy: 'मैं तैयार हूँ', volverSesion: 'अपने सत्र पर लौटें',
+    privacidad: 'निजता',
     play: 'चलाएँ', recorrido: 'अभ्यास में स्थान', velocidad: 'गति', frente: 'सामने', lado2: 'बग़ल', atras: 'पीछे', arriba: 'ऊपर', acercar: 'पास लाएँ', alejar: 'दूर करें', lienzo: '{m}, 3D में। कैमरा घुमाने के लिए खींचें।', sin3d: 'यह उपकरण 3D नहीं दिखा सकता। सत्र फिर भी चलते हैं।',
   },
   mov: {

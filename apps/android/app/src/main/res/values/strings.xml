@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Bell Path</string>
+    <string name="title_activity_main">Bell Path</string>
+    <string name="package_name">fit.aiq.bellpath</string>
+    <string name="custom_url_scheme">fit.aiq.bellpath</string>
+</resources>

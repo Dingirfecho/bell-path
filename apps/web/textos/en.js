@@ -17,6 +17,7 @@ export default {
     terminaste: 'Session done', seriesH: 'sets', comoFue: 'How was it?', comoFueTxt: 'Your answer adjusts the reps of the next sessions.', fue: { facil: 'Easy, I had plenty left', bien: 'Just right', duro: 'Too hard' },
     ejN: 'Exercise {a} of {b}', serieN: 'Set {a} of {b}', salir: 'Leave', salirSeguro: 'Tap again to leave', salirGuardar: 'Tap again to finish and save', conSonido: 'Sound on', sinSonido: 'Sound off',
     va: 'Go', cambiar: 'Easier: {m}', saltar: 'Skip', cambiaLado: 'switch sides', descansa: 'rest', listo: 'get ready', segundos: 'seconds', de: 'of {n}', pausa: 'Pause', seguir: 'Continue', serieHecha: 'Set done', yaVoy: 'I’m ready', volverSesion: 'Back to your session',
+    privacidad: 'Privacy',
     play: 'Play', recorrido: 'Position in the move', velocidad: 'Speed', frente: 'Front', lado2: 'Side', atras: 'Back', arriba: 'Top', acercar: 'Zoom in', alejar: 'Zoom out', lienzo: '{m} in 3D. Drag to turn the camera.', sin3d: 'This device can’t show the 3D. The sessions still work.',
   },
   mov: {

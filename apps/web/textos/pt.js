@@ -17,6 +17,7 @@ export default {
     terminaste: 'Treino concluído', seriesH: 'séries', comoFue: 'Como foi?', comoFueTxt: 'Sua resposta ajusta as repetições dos próximos treinos.', fue: { facil: 'Fácil, sobrou', bien: 'Na medida', duro: 'Difícil demais' },
     ejN: 'Exercício {a} de {b}', serieN: 'Série {a} de {b}', salir: 'Sair', salirSeguro: 'Toque de novo para sair', salirGuardar: 'Toque de novo para terminar e salvar', conSonido: 'Com som', sinSonido: 'Sem som',
     va: 'Vamos', cambiar: 'Mais fácil: {m}', saltar: 'Pular', cambiaLado: 'troque de lado', descansa: 'descanso', listo: 'prepare-se', segundos: 'segundos', de: 'de {n}', pausa: 'Pausa', seguir: 'Continuar', serieHecha: 'Série feita', yaVoy: 'Estou pronto', volverSesion: 'Voltar ao treino',
+    privacidad: 'Privacidade',
     play: 'Reproduzir', recorrido: 'Posição no movimento', velocidad: 'Velocidade', frente: 'Frente', lado2: 'Lado', atras: 'Atrás', arriba: 'Cima', acercar: 'Aproximar', alejar: 'Afastar', lienzo: '{m} em 3D. Arraste para girar a câmera.', sin3d: 'Este aparelho não consegue mostrar o 3D. Os treinos funcionam mesmo assim.',
   },
   mov: {
