@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bell Path</title>
+<meta name="claude:search" content="A kettlebell training app. A 12-week path from deadlift to Turkish get-up, 24 moves animated in 3D with a camera you can rotate, and a guided session where the figure sets the pace and counts the reps. The whole page takes the color of the kettlebell in use. Six languages.">
+<meta name="description" content="Kettlebell training with every move in 3D: a 12-week path, guided sessions and a log.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4bd14">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css?v=1">
+</head>
+<body>
+<section class="escena" id="escena">
+  <div class="lienzo"><canvas id="lienzo" tabindex="0" role="img"></canvas>
+    <p class="kilos" id="kilos"></p><div class="camara" id="camara"></div><p class="sin3d" id="sin3d" hidden></p>
+  </div>
+  <div class="mando"><div class="rotulo"><h2 id="tecNombre"></h2><p id="tecPaso"></p></div><div class="botones" id="botones"></div></div>
+</section>
+<div class="panel">
+  <header><a class="marca" id="marca" href="#today">Bell Path</a><select id="idioma"></select><nav id="tabs"></nav></header>
+  <main id="contenido" tabindex="-1"></main>
+</div>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
