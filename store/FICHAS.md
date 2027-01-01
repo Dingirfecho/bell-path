@@ -12,8 +12,8 @@ Los textos están en `store/textos.json`. Los workflows **Cargar ficha de Apple*
 | Idioma principal | Inglés (en-US) |
 | Categoría | App Store: Salud y forma física, y Deportes como segunda. Google Play: Salud y bienestar |
 | Precio | Gratis, sin compras ni publicidad |
-| Sitio y soporte | https://dingirfecho.github.io/bell-path/ |
-| Privacidad | https://dingirfecho.github.io/bell-path/apps/web/privacidad.html |
+| Sitio y soporte | https://bellpath.ai-q.fit/ |
+| Privacidad | https://bellpath.ai-q.fit/apps/web/privacidad.html |
 | Copyright | 2027 Federico Andino **(Federico)** |
 
 ## App Store

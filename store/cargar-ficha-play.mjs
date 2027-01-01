@@ -52,6 +52,6 @@ if (code && !releases('production').length) {
   console.log(`Producción: ${code} en borrador`);
 }
 // El mismo contacto público que Maratón de la Muzza. Google no guarda la ficha sin un mail.
-await api('PATCH', `${edit}/details`, { defaultLanguage: 'en-US', contactEmail: 'fedeandino@ai-q.fit', contactWebsite: 'https://dingirfecho.github.io/bell-path/' });
+await api('PATCH', `${edit}/details`, { defaultLanguage: 'en-US', contactEmail: 'fedeandino@ai-q.fit', contactWebsite: 'https://bellpath.ai-q.fit/' });
 await api('POST', `${edit}:commit`);
 console.log('Guardada.');

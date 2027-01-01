@@ -1,5 +1,7 @@
 # Bell Path
 
+Web: https://bellpath.ai-q.fit
+
 App de entrenamiento con kettlebells: 24 movimientos en 3D con cámara que rota, un camino de 12 semanas, sesiones en las que la figura marca el ritmo y cuenta, y un diario. En seis idiomas; el principal es inglés.
 
 Sin paso de compilación. `npm run web` la sirve en http://localhost:8080 y `npm test` revisa textos, plan y movimientos.

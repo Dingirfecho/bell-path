@@ -9,7 +9,7 @@ const { P8, KEY_ID, ISSUER_ID, APP_ID } = process.env;
 const here = new URL('.', import.meta.url);
 const texts = JSON.parse(readFileSync(new URL('textos.json', here)));
 const version = JSON.parse(readFileSync(new URL('../apps/app/package.json', here))).version;
-const site = 'https://dingirfecho.github.io/bell-path';
+const site = 'https://bellpath.ai-q.fit';
 const LOCALES = { 'en-US': 'en', 'es-MX': 'es', 'es-ES': 'es', 'pt-BR': 'pt', 'fr-FR': 'fr', el: 'el', hi: 'hi' };
 const SCREENS = { APP_IPHONE_67: 'iphone', APP_IPAD_PRO_3GEN_129: 'ipad' };
 
