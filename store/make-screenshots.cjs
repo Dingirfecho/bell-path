@@ -13,19 +13,19 @@ const server = createServer((q, r) => {
   try { const p = join(WEB, q.url.split('?')[0]), b = readFileSync(p); r.writeHead(200, { 'content-type': TIPOS[extname(p)] || 'application/octet-stream' }); r.end(b); } catch { r.writeHead(404); r.end(); }
 });
 
-// Una persona de ejemplo en la semana 6, con tres pesas: cada pantalla sale con el color de la que usa.
+// Una persona de ejemplo en la semana 6, con cinco pesas: cada pantalla sale con el color de la que usa.
 const HOY = new Date(), dia = (n) => { const d = new Date(HOY - n * 864e5); return d.toISOString().slice(0, 10); };
-const PLAN = { ajuste: 1, fijas: { swing: 24, snatch: 20, windmill: 12, getup: 16, halo: 12 }, pesas: [12, 16, 20, 24], dias: 3, meta: 'todo', desde: 0 };
+const PLAN = { ajuste: 1, fijas: { swing: 24, snatch: 20, windmill: 12, getup: 16, halo: 12, deadlift: 28 }, pesas: [12, 16, 20, 24, 28], dias: 3, meta: 'todo', desde: 0 };
 const DIARIO = Array.from({ length: 15 }, (_, n) => ({ f: dia(33 - n * 2.3 | 0), n, t: { s: (n / 3 | 0) + 1, d: n % 3 + 1 }, kg: 1180 + n * 96 + (n % 3) * 210, min: 18 + (n * 7) % 9, series: 14 }));
 
-// [archivo, página, paso que muestra la figura, cuánto más allá del comienzo de ese paso]
+// [archivo, página, paso que muestra la figura, cuánto más allá del comienzo de ese paso, página previa que deja figura y color]
 const ESCENAS = [
   ['1-sesion', 'session', 2, 0.3],
   ['2-movimiento', 'move-snatch', 2, 0.35],
   ['3-hoy', 'today', 2, 0.3],
-  ['4-camino', 'path'],
+  ['4-camino', 'path', 2, 0.2, 'move-getup'],
   ['5-molino', 'move-windmill', 2, 0.1],
-  ['6-diario', 'log'],
+  ['6-diario', 'log', 0, 0.1, 'move-deadlift'],
 ];
 
 async function sacar(browser, medida, idioma) {
@@ -35,12 +35,12 @@ async function sacar(browser, medida, idioma) {
   const dir = join(__dirname, 'screenshots', idioma, medida); mkdirSync(dir, { recursive: true });
   await page.goto(`http://localhost:${server.address().port}/index.html#today`);
   await page.waitForFunction(() => window.bell?.mov, null, { timeout: 60000 });
-  for (const [archivo, ancla, paso, mas] of ESCENAS) {
+  for (const [archivo, ancla, paso, mas, antes] of ESCENAS) {
     if (ancla === 'session') { // salta el calentamiento, arranca los swings y los deja en la séptima repetición
       for (const b of ['#empezar', '#bSalta', '#bSalta', '#bVa']) await page.click(b);
       await page.waitForSelector('#bHecha', { timeout: 30000 });
       await page.evaluate(() => { bell.tocar(false); bell.alRepetir(7 - document.getElementById('cifra').textContent); });
-    } else { await page.evaluate((h) => { location.hash = h; }, ancla); await page.waitForTimeout(500); }
+    } else { if (antes) { await page.evaluate((h) => { location.hash = h; }, antes); await page.waitForTimeout(300); } await page.evaluate((h) => { location.hash = h; }, ancla); await page.waitForTimeout(500); }
     await page.evaluate(([p, m]) => { bell.tocar(false); if (p != null) bell.ir(bell.mov.inicioPaso(p) + m); document.activeElement?.blur(); scrollTo(0, 0); }, [paso, mas]);
     await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(600);
     await page.screenshot({ path: join(dir, `${archivo}.jpg`), type: 'jpeg', quality: 88, timeout: 60000 });

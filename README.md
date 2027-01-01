@@ -12,5 +12,7 @@ Sin paso de compilación. `npm run web` la sirve en http://localhost:8080 y `npm
 | `apps/web/js/plan.js` | las 12 semanas, series, repeticiones y qué pesa usar |
 | `apps/web/js/app.js` | pantallas, sesión y diario (guardado en el aparato, claves `kb.*`) |
 | `apps/web/textos/` | un archivo por idioma, todos con las mismas claves |
+| `apps/app`, `apps/ios`, `apps/android` | las apps de las tiendas (Capacitor); `native.js` copia los datos y mantiene la pantalla encendida |
+| `store/` | textos, capturas y declaraciones de las tiendas; cómo publicar, en `PUBLICAR.md` |
 
 Al publicar cambios, subir `?v=` en `apps/web/index.html`. Colores por peso: los de las pesas de competición. Three.js es MIT; las letras, OFL.
