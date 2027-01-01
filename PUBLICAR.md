@@ -2,7 +2,7 @@
 
 Todo se hace desde GitHub, con el navegador. No hace falta una Mac. Las dos apps llevan adentro la misma web (`apps/web`) y funcionan sin conexión.
 
-- Identificador: `fit.aiq.bellpath`, propuesto y **todavía sin confirmar por Federico**. No se puede cambiar después del primer envío.
+- Identificador: `fit.aiq.bellpath`, confirmado por Federico el 1 de enero de 2027. No se puede cambiar después del primer envío.
 - Nombre en las tiendas: `Bell Path: Kettlebell Training`. Bajo el ícono: `Bell Path`.
 - La versión está en `apps/app/package.json`; el número de build sube solo.
 
